@@ -52,6 +52,24 @@
 }
 @keyframes sheetUp{from{transform:translateY(25px);opacity:.7}to{transform:translateY(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Weather condition motion: restrained, with reduced-motion support */
+.hero.scene-rain #heroWeatherIcon{animation:weatherSway 4s ease-in-out infinite alternate}
+.hero.scene-snow #heroWeatherIcon{animation:weatherFloat 5s ease-in-out infinite}
+.hero.scene-storm #heroWeatherIcon{animation:weatherPulse 3s ease-in-out infinite}
+.hero.scene-clear #heroWeatherIcon{animation:weatherFloat 6s ease-in-out infinite}
+@keyframes weatherSway{from{transform:translateX(-5px) rotate(-1deg)}to{transform:translateX(5px) rotate(1deg)}}
+@keyframes weatherFloat{0%,100%{transform:translateY(3px)}50%{transform:translateY(-7px)}}
+@keyframes weatherPulse{0%,100%{filter:drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(0 0 14px #ffffff65)}}
+.weather-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.weather-particles i{position:absolute;display:block;width:4px;height:4px;border-radius:50%;background:#ffffff90;animation:particleDrift 7s ease-in-out infinite}
+.weather-particles i:nth-child(1){left:18%;top:25%;animation-delay:-2s}.weather-particles i:nth-child(2){left:67%;top:22%;animation-delay:-4s}.weather-particles i:nth-child(3){left:84%;top:68%;animation-delay:-1s}
+.hero.scene-rain .weather-particles i{width:2px;height:14px;border-radius:2px;background:#ffffff75;transform:rotate(18deg);animation:rainFall 1.1s linear infinite}
+.hero.scene-snow .weather-particles i{width:6px;height:6px;background:#ffffffb8;animation:snowFall 6s linear infinite}
+@keyframes particleDrift{0%,100%{transform:translateY(8px);opacity:.1}50%{transform:translateY(-13px);opacity:.6}}
+@keyframes rainFall{from{transform:translateY(-24px) rotate(18deg);opacity:0}30%{opacity:.8}to{transform:translateY(210px) rotate(18deg);opacity:0}}
+@keyframes snowFall{from{transform:translateY(-20px) translateX(0);opacity:0}20%{opacity:.8}to{transform:translateY(210px) translateX(18px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hero #heroWeatherIcon,.weather-particles i{animation:none!important}}
 </style>
 </head>
 <body>
@@ -293,12 +311,12 @@ function addExperienceUI(){const panel=document.querySelector('.settings-panel')
 const nav=document.createElement('nav');nav.className='mobile-app-nav';nav.setAttribute('aria-label','App navigation');nav.innerHTML='<button data-appnav="today" class="active"><span>⌂</span>Today</button><button data-appnav="forecast"><span>◷</span>Forecast</button><button data-appnav="radar"><span>⌖</span>Radar</button><button data-appnav="settings"><span>⚙</span>Settings</button>';document.body.appendChild(nav);
 const theme=$('themeSetting');[['midnight','Midnight'],['ocean','Ocean'],['sunset','Sunset'],['aurora','Aurora'],['christmas','Christmas'],['halloween','Halloween'],['spring','Spring'],['summer','Summer'],['seasonal','Automatic seasonal'],['custom','Custom']].forEach(([v,l])=>{if(![...theme.options].some(o=>o.value===v))theme.add(new Option(l,v));});
 }
-function updateDayScene(){if(!weather)return;const hero=document.querySelector('.hero'),c=weather.current,code=num(c.weather_code);hero.classList.remove('scene-clear','scene-cloud','scene-rain','scene-snow','scene-storm','scene-night');let scene='scene-cloud';if(!c.is_day)scene='scene-night';else if([95,96,99].includes(code))scene='scene-storm';else if([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code))scene='scene-rain';else if([71,73,75,77,85,86].includes(code))scene='scene-snow';else if(code<=1)scene='scene-clear';hero.classList.add(scene);let mood=hero.querySelector('.day-mood');if(!mood){mood=document.createElement('div');mood.className='day-mood';$('heroEyebrow').after(mood);}const date=new Date(weather.current.time),dateText=date.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'}),h=experience.seasonal?' · '+holidayTheme()+' season':'';mood.innerHTML='<span class="mood-dot"></span>'+esc(dateText+' · '+weatherInfo(code,!!c.is_day).label+h);}
+function updateDayScene(){if(!weather)return;const hero=document.querySelector('.hero'),c=weather.current,code=num(c.weather_code);hero.classList.remove('scene-clear','scene-cloud','scene-rain','scene-snow','scene-storm','scene-night');let scene='scene-cloud';if(!c.is_day)scene='scene-night';else if([95,96,99].includes(code))scene='scene-storm';else if([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code))scene='scene-rain';else if([71,73,75,77,85,86].includes(code))scene='scene-snow';else if(code<=1)scene='scene-clear';hero.classList.add(scene);if(!hero.querySelector('.weather-particles')){const particles=document.createElement('div');particles.className='weather-particles';particles.setAttribute('aria-hidden','true');particles.innerHTML='<i></i><i></i><i></i>';hero.prepend(particles);}let mood=hero.querySelector('.day-mood');if(!mood){mood=document.createElement('div');mood.className='day-mood';$('heroEyebrow').after(mood);}const date=new Date(weather.current.time),dateText=date.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'}),h=experience.seasonal?' · '+holidayTheme()+' season':'';mood.innerHTML='<span class="mood-dot"></span>'+esc(dateText+' · '+weatherInfo(code,!!c.is_day).label+h);}
 function applyDetailMode(){document.querySelectorAll('[data-detail-mode]').forEach(b=>b.classList.toggle('active',b.dataset.detailMode===experience.detailMode));const keep=experience.detailMode==='simple'?new Set(['feels','humidity','wind','uv']):null;document.querySelectorAll('#detailGrid .detail-tile').forEach((tile,i)=>{tile.hidden=!!keep&&!keep.has(DETAIL_DEFS[i]?.[0]);});}
 addExperienceUI();
 $('seasonalToggle').checked=!!experience.seasonal;$('motionToggle').checked=!!experience.reduceMotion;$('customBg').value=experience.custom.bg;$('customAccent').value=experience.custom.accent;$('customHero').value=experience.custom.hero;
 document.querySelectorAll('[data-detail-mode]').forEach(b=>b.addEventListener('click',()=>{experience.detailMode=b.dataset.detailMode;saveExperience();applyDetailMode();}));
-$('seasonalToggle').addEventListener('change',()=>{experience.seasonal=$('seasonalToggle').checked;if(experience.seasonal)settings.theme='seasonal';saveExperience();saveSettings();$('themeSetting').value=settings.theme;applyExperienceTheme();if(weather)updateDayScene();});
+$('seasonalToggle').addEventListener('change',()=>{experience.seasonal=$('seasonalToggle').checked;settings.theme=experience.seasonal?'seasonal':'system';saveExperience();saveSettings();$('themeSetting').value=settings.theme;applyExperienceTheme();if(weather)updateDayScene();});
 $('motionToggle').addEventListener('change',()=>{experience.reduceMotion=$('motionToggle').checked;saveExperience();document.documentElement.classList.toggle('reduce-motion',experience.reduceMotion);});
 document.querySelector('.theme-swatches').addEventListener('click',e=>{const b=e.target.closest('[data-preset]');if(!b)return;settings.theme=b.dataset.preset;saveSettings();$('themeSetting').value=settings.theme;applyExperienceTheme();document.querySelectorAll('.theme-swatch').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));showToast(b.dataset.preset+' theme applied.');});
 $('applyCustomTheme').addEventListener('click',()=>{experience.custom={bg:$('customBg').value,accent:$('customAccent').value,hero:$('customHero').value};settings.theme='custom';$('themeSetting').value='custom';saveExperience();saveSettings();applyExperienceTheme();showToast('Your custom theme is ready.');});
