@@ -71,6 +71,74 @@
 @keyframes snowFall{from{transform:translateY(-20px) translateX(0);opacity:0}20%{opacity:.8}to{transform:translateY(210px) translateX(18px);opacity:0}}
 .reduce-motion .hero #heroWeatherIcon,.reduce-motion .weather-particles i{animation:none!important}
 @media(prefers-reduced-motion:reduce){.hero #heroWeatherIcon,.weather-particles i{animation:none!important}}
+
+/* Theme-specific illustrated backgrounds */
+#themeDecor{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:paint;opacity:.96;transition:opacity .45s ease}
+.app{position:relative;z-index:1}
+#themeDecor>div{position:absolute;inset:0;overflow:hidden}
+.theme-decor:before,.theme-decor:after{content:"";position:absolute;pointer-events:none}
+.decor-lights{position:absolute;left:0;right:0;top:8px;height:76px;display:flex;justify-content:space-around;align-items:flex-start;padding:0 2vw;opacity:.9}
+.decor-lights:before{content:"";position:absolute;left:-2%;right:-2%;top:13px;height:38px;border-top:2px solid #45604e; border-radius:50%;transform:rotate(.5deg)}
+.decor-lights i{position:relative;z-index:1;width:11px;height:17px;margin-top:15px;border-radius:45% 45% 50% 50%;background:#e85b50;box-shadow:0 0 12px currentColor;animation:lightTwinkle 1.8s ease-in-out infinite alternate}
+.decor-lights i:nth-child(3n){background:#f5ca58;color:#f5ca58;animation-delay:-.6s}
+.decor-lights i:nth-child(3n + 1){background:#75b9df;color:#75b9df;animation-delay:-1.1s}
+.decor-lights i:nth-child(4n){margin-top:24px}
+.decor-wreath{position:absolute;right:clamp(20px,6vw,92px);top:92px;width:clamp(112px,14vw,190px);aspect-ratio:1;border:14px solid #286344;border-radius:50%;opacity:.46;box-shadow:inset 0 0 0 5px #77a77a,0 0 0 3px #ffffff30,0 8px 28px #173c2622}
+.decor-wreath:before{content:"";position:absolute;inset:-13px;border-radius:50%;background:repeating-conic-gradient(from 3deg,#3b8757 0 8deg,#286344 8deg 15deg,transparent 15deg 20deg);mask:radial-gradient(circle,transparent 55%,#000 57% 73%,transparent 75%)}
+.decor-wreath:after{content:"";position:absolute;left:50%;bottom:-24px;width:29px;height:25px;transform:translateX(-50%);background:#b7464b;clip-path:polygon(50% 0,100% 20%,82% 100%,50% 68%,18% 100%,0 20%)}
+.decor-wreath i{position:absolute;width:11px;height:11px;border-radius:50%;background:#bd4148;box-shadow:0 0 9px #bd414888}
+.decor-wreath i:nth-child(1){top:13%;left:22%}.decor-wreath i:nth-child(2){top:22%;right:13%}.decor-wreath i:nth-child(3){bottom:18%;left:16%}.decor-wreath i:nth-child(4){bottom:20%;right:18%}
+.decor-tree{position:absolute;left:clamp(8px,4vw,52px);bottom:13px;width:clamp(72px,9vw,118px);height:164px;opacity:.48}
+.decor-tree i{position:absolute;left:50%;transform:translateX(-50%);width:100%;height:45%;background:linear-gradient(145deg,#3b8a59,#1c5e3d);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.decor-tree i:nth-child(1){top:0;width:56%;height:43%}.decor-tree i:nth-child(2){top:30%;width:79%;height:43%}.decor-tree i:nth-child(3){top:57%;width:100%;height:42%}
+.decor-tree:after{content:"";position:absolute;bottom:0;left:44%;width:12%;height:24px;background:#805638}
+.decor-tree b{position:absolute;z-index:2;width:8px;height:8px;border-radius:50%;background:#d9b45a;box-shadow:0 0 8px #f8d77b;left:35%;top:42%}
+.decor-tree b:nth-of-type(2){left:65%;top:65%;background:#c64c51}.decor-tree b:nth-of-type(3){left:48%;top:79%}
+.decor-gifts{position:absolute;right:clamp(15px,5vw,72px);bottom:20px;display:flex;align-items:flex-end;gap:8px;opacity:.5}
+.decor-gifts i{position:relative;display:block;width:48px;height:37px;background:#bd4d54;border-radius:4px;box-shadow:inset 0 0 0 5px #ffffff18}
+.decor-gifts i:before{content:"";position:absolute;left:45%;top:0;width:7px;height:100%;background:#e9d18b}
+.decor-gifts i:after{content:"";position:absolute;left:32%;top:-10px;width:19px;height:10px;border:4px solid #e9d18b;border-radius:50% 50% 0 50%;transform:rotate(-12deg)}
+.decor-gifts i:nth-child(2){height:51px;width:39px;background:#34734c}
+.decor-gifts i:nth-child(2):before{background:#d7c38b}
+.decor-gifts i:nth-child(2):after{border-color:#d7c38b}
+.decor-web{position:absolute;right:-30px;top:55px;width:250px;height:250px;border-radius:50%;opacity:.22;background:repeating-radial-gradient(circle at 100% 0,transparent 0 20px,#e8d4c7 21px 22px,transparent 23px 40px),repeating-conic-gradient(from 0deg at 100% 0,transparent 0 14deg,#e8d4c7 14.5deg 15deg,transparent 15.5deg 30deg)}
+.decor-moon{position:absolute;right:12%;top:100px;width:115px;height:115px;border-radius:50%;background:radial-gradient(circle at 34% 32%,#fff2c7,#e9ad69 75%);box-shadow:0 0 55px #ed9b4c4d;opacity:.48}
+.decor-bats{position:absolute;inset:0;opacity:.35}
+.decor-bats i{position:absolute;width:34px;height:17px;background:#201923;clip-path:polygon(0 12%,24% 47%,50% 20%,76% 47%,100% 12%,86% 100%,50% 65%,14% 100%);animation:batGlide 9s ease-in-out infinite}
+.decor-bats i:nth-child(1){top:24%;left:25%}.decor-bats i:nth-child(2){top:15%;right:30%;transform:scale(.7);animation-delay:-3s}.decor-bats i:nth-child(3){top:45%;right:14%;transform:scale(.5);animation-delay:-5s}
+.decor-pumpkin{position:absolute;right:10%;bottom:9%;width:82px;height:65px;border-radius:48%;background:radial-gradient(ellipse at 50% 50%,#ffb14d 0 22%,#e67d28 24% 55%,#b85720 90%);box-shadow:inset 12px 0 #8f461b33,inset -12px 0 #8f461b33;opacity:.55}
+.decor-pumpkin:before{content:"";position:absolute;left:48%;top:-13px;width:10px;height:19px;background:#4b713b;border-radius:7px;transform:rotate(12deg)}
+.decor-flower{position:absolute;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle,#e8bd56 0 13%,transparent 15%),radial-gradient(ellipse at 50% 0,#f0a7bb 0 22%,transparent 24%),radial-gradient(ellipse at 100% 50%,#f0a7bb 0 22%,transparent 24%),radial-gradient(ellipse at 50% 100%,#f0a7bb 0 22%,transparent 24%),radial-gradient(ellipse at 0 50%,#f0a7bb 0 22%,transparent 24%);opacity:.42;animation:petalDrift 12s ease-in-out infinite}
+.decor-flower:nth-child(1){top:16%;left:10%}.decor-flower:nth-child(2){top:24%;right:17%;transform:scale(.75);animation-delay:-5s}.decor-flower:nth-child(3){bottom:16%;right:9%;transform:scale(1.1);animation-delay:-8s}.decor-flower:nth-child(4){bottom:22%;left:22%;transform:scale(.65);animation-delay:-3s}
+.decor-sun{position:absolute;right:10%;top:90px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff6c8,#f4bd63 70%);box-shadow:0 0 75px #f4c76c66;opacity:.48}
+.decor-waves{position:absolute;left:-8%;right:-8%;bottom:-65px;height:180px;border-radius:50% 50% 0 0;background:repeating-linear-gradient(174deg,transparent 0 19px,#62a9b8 20px 22px,transparent 23px 42px);opacity:.16}
+.decor-bubbles{position:absolute;inset:0}
+.decor-bubbles i{position:absolute;bottom:-30px;width:20px;height:20px;border:2px solid #55a9c0;border-radius:50%;opacity:.24;animation:bubbleRise 12s linear infinite}
+.decor-bubbles i:nth-child(1){left:15%;width:12px;height:12px;animation-delay:-2s}.decor-bubbles i:nth-child(2){left:46%;width:27px;height:27px;animation-delay:-8s}.decor-bubbles i:nth-child(3){right:19%;width:16px;height:16px;animation-delay:-5s}.decor-bubbles i:nth-child(4){right:35%;width:8px;height:8px;animation-delay:-10s}
+.decor-sunset{position:absolute;right:12%;bottom:8%;width:190px;height:95px;overflow:hidden;opacity:.34}
+.decor-sunset:before{content:"";position:absolute;left:0;right:0;bottom:-95px;height:190px;border-radius:50%;background:repeating-linear-gradient(180deg,#e99a70 0 13px,#f3cb9a 14px 18px)}
+.decor-cloud{position:absolute;width:180px;height:38px;border-radius:30px;background:#fff4df;opacity:.28;filter:blur(1px)}
+.decor-cloud:before,.decor-cloud:after{content:"";position:absolute;bottom:8px;border-radius:50%;background:inherit}
+.decor-cloud:before{left:30px;width:58px;height:58px}.decor-cloud:after{left:76px;width:43px;height:43px}
+.decor-aurora{position:absolute;inset:-20% -10% auto;height:70%;opacity:.35;filter:blur(18px)}
+.decor-aurora:before,.decor-aurora:after{content:"";position:absolute;top:0;bottom:0;width:40%;border-radius:50%;background:linear-gradient(180deg,transparent 0%,#62d5b0 28%,#4c96c8 58%,transparent 100%);transform:rotate(17deg);animation:auroraWave 16s ease-in-out infinite alternate}
+.decor-aurora:after{left:38%;width:30%;background:linear-gradient(180deg,transparent,#9d87e9 30%,#5bc9a6 70%,transparent);animation-delay:-8s}
+.decor-stars{position:absolute;inset:0}
+.decor-stars i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff1bf;box-shadow:0 0 8px #fff1bf;animation:starBlink 3s ease-in-out infinite alternate}
+.decor-stars i:nth-child(1){left:12%;top:18%}.decor-stars i:nth-child(2){left:31%;top:31%;animation-delay:-1s}.decor-stars i:nth-child(3){right:26%;top:18%;animation-delay:-2s}.decor-stars i:nth-child(4){right:12%;top:41%;animation-delay:-.5s}.decor-stars i:nth-child(5){left:58%;top:9%;animation-delay:-1.6s}.decor-stars i:nth-child(6){left:7%;top:54%;animation-delay:-2.4s}.decor-stars i:nth-child(7){right:42%;top:47%;animation-delay:-.8s}
+.decor-crescent{position:absolute;right:13%;top:100px;width:108px;height:108px;border-radius:50%;box-shadow:-17px 9px 0 0 #e6dfbc;opacity:.38;transform:rotate(-25deg)}
+.decor-orbits{position:absolute;right:8%;top:11%;width:250px;height:250px;border:1px solid var(--accent);border-radius:50%;opacity:.12;box-shadow:0 0 0 28px transparent,0 0 0 29px var(--accent),0 0 0 58px transparent,0 0 0 59px var(--accent)}
+.decor-orbs{position:absolute;inset:0;background:radial-gradient(circle at 12% 22%,var(--accent) 0 2px,transparent 3px),radial-gradient(circle at 86% 68%,var(--accent) 0 3px,transparent 4px),radial-gradient(circle at 72% 14%,var(--accent) 0 2px,transparent 3px);opacity:.18}
+@keyframes lightTwinkle{from{filter:brightness(.75);transform:scale(.85)}to{filter:brightness(1.4);transform:scale(1.08)}}
+@keyframes batGlide{0%,100%{translate:0 0}50%{translate:18px -12px}}
+@keyframes petalDrift{0%,100%{translate:0 0;rotate:0deg}50%{translate:14px -17px;rotate:16deg}}
+@keyframes bubbleRise{from{transform:translateY(0);opacity:0}20%{opacity:.3}to{transform:translateY(-110vh);opacity:0}}
+@keyframes auroraWave{from{transform:translateX(-12%) rotate(17deg)}to{transform:translateX(22%) rotate(28deg)}}
+@keyframes starBlink{from{opacity:.25;transform:scale(.65)}to{opacity:1;transform:scale(1.2)}}
+.reduce-motion #themeDecor *{animation:none!important}
+@media(prefers-reduced-motion:reduce){#themeDecor *{animation:none!important}}
+@media(max-width:720px){.decor-wreath{top:72px;right:10px;width:105px}.decor-tree{left:0;bottom:82px;transform:scale(.72);transform-origin:bottom left}.decor-gifts{right:8px;bottom:90px;transform:scale(.75);transform-origin:bottom right}.decor-lights{height:48px}.decor-lights i{transform:scale(.8)}.decor-moon,.decor-sun,.decor-crescent{transform:scale(.75);transform-origin:top right}}
+
 </style>
 </head>
 <body>
@@ -283,7 +351,34 @@ spring:{bg:'#f5f5ed',surface:'rgba(255,255,255,.86)',strong:'#fff',text:'#3b4435
 summer:{bg:'#f5f7ef',surface:'rgba(255,255,255,.86)',strong:'#fff',text:'#35412d',muted:'#78866c',line:'rgba(80,110,55,.12)',accent:'#b18a32',hero:'#f6e3a8',hero2:'#bde0d6'}
 };
 function holidayTheme(){const d=new Date(),m=d.getMonth()+1,n=d.getDate();if(m===10&&n>=15)return'halloween';if(m===12)return'christmas';if(m===1&&n<=2)return'midnight';if(m>=3&&m<=5)return'spring';if(m>=6&&m<=8)return'summer';return'light';}
-function applyExperienceTheme(){let key=settings.theme;if(key==='system')key=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(key==='seasonal')key=holidayTheme();const root=document.documentElement;if(key==='custom'){const c=experience.custom;root.dataset.theme='custom';root.style.setProperty('--bg',c.bg);root.style.setProperty('--surface','rgba(255,255,255,.84)');root.style.setProperty('--surface-strong','#fff');root.style.setProperty('--text','#26332d');root.style.setProperty('--muted','#718079');root.style.setProperty('--line','rgba(53,80,65,.13)');root.style.setProperty('--accent',c.accent);root.style.setProperty('--hero-a',c.hero);root.style.setProperty('--hero-b',c.hero);return;}const p=PRESETS[key]||PRESETS.light;root.dataset.theme=key;for(const [k,v] of Object.entries({bg:p.bg,surface:p.surface,'surface-strong':p.strong,text:p.text,muted:p.muted,line:p.line,accent:p.accent,'hero-a':p.hero,'hero-b':p.hero2}))root.style.setProperty('--'+k,v);}
+
+function updateThemeDecor(themeKey){
+  let layer=document.getElementById('themeDecor');
+  if(!layer){layer=document.createElement('div');layer.id='themeDecor';layer.setAttribute('aria-hidden','true');document.body.prepend(layer);}
+  let key=themeKey;
+  if(key==='system')key=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  if(key==='seasonal')key=holidayTheme();
+  const lights='<div class="decor-lights">'+ '<i></i>'.repeat(18) +'</div>';
+  const stars='<div class="decor-stars">'+ '<i></i>'.repeat(18) +'</div>';
+  const scenes={
+    christmas:'<div class="decor-christmas">'+lights+'<div class="decor-wreath"><i></i><i></i><i></i><i></i></div><div class="decor-tree"><i></i><i></i><i></i><b></b><b></b><b></b></div><div class="decor-gifts"><i></i><i></i></div></div>',
+    halloween:'<div class="decor-halloween"><div class="decor-web"></div><div class="decor-moon"></div><div class="decor-bats"><i></i><i></i><i></i></div><div class="decor-pumpkin"></div></div>',
+    spring:'<div class="decor-spring">'+ '<i class="decor-flower"></i>'.repeat(4) +'</div>',
+    summer:'<div class="decor-summer"><div class="decor-sun"></div><div class="decor-waves"></div><div class="decor-cloud" style="left:8%;top:24%"></div><div class="decor-cloud" style="right:17%;top:43%;transform:scale(.72)"></div></div>',
+    ocean:'<div class="decor-ocean"><div class="decor-waves"></div><div class="decor-bubbles">'+ '<i></i>'.repeat(12) +'</div></div>',
+    sunset:'<div class="decor-sunset-scene"><div class="decor-sunset"></div><div class="decor-cloud" style="left:9%;top:22%"></div><div class="decor-cloud" style="right:12%;top:36%;transform:scale(.7)"></div></div>',
+    aurora:'<div class="decor-aurora-scene"><div class="decor-aurora"></div>'+stars+'</div>',
+    midnight:'<div class="decor-midnight"><div class="decor-crescent"></div>'+stars+'</div>',
+    dark:'<div class="decor-dark"><div class="decor-orbits"></div>'+stars+'</div>',
+    light:'<div class="decor-light"><div class="decor-cloud" style="left:7%;top:20%"></div><div class="decor-cloud" style="right:9%;top:38%;transform:scale(.72)"></div><div class="decor-orbs"></div></div>',
+    custom:'<div class="decor-custom"><div class="decor-orbits"></div><div class="decor-orbs"></div></div>'
+  };
+  layer.className='theme-decor theme-decor--'+(scenes[key]?key:'light');
+  layer.innerHTML=scenes[key]||scenes.light;
+  document.documentElement.classList.toggle('reduce-motion',!!experience.reduceMotion);
+}
+
+function applyExperienceTheme(){let key=settings.theme;if(key==='system')key=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(key==='seasonal')key=holidayTheme();updateThemeDecor(key);const root=document.documentElement;if(key==='custom'){const c=experience.custom;root.dataset.theme='custom';root.style.setProperty('--bg',c.bg);root.style.setProperty('--surface','rgba(255,255,255,.84)');root.style.setProperty('--surface-strong','#fff');root.style.setProperty('--text','#26332d');root.style.setProperty('--muted','#718079');root.style.setProperty('--line','rgba(53,80,65,.13)');root.style.setProperty('--accent',c.accent);root.style.setProperty('--hero-a',c.hero);root.style.setProperty('--hero-b',c.hero);return;}const p=PRESETS[key]||PRESETS.light;root.dataset.theme=key;for(const [k,v] of Object.entries({bg:p.bg,surface:p.surface,'surface-strong':p.strong,text:p.text,muted:p.muted,line:p.line,accent:p.accent,'hero-a':p.hero,'hero-b':p.hero2}))root.style.setProperty('--'+k,v);}
 function addExperienceUI(){const panel=document.querySelector('.settings-panel'),about=panel.querySelector('.settings-section:last-of-type'),s=document.createElement('section');s.className='settings-section';s.innerHTML=[
 '<h3>App experience</h3>',
 '<div class="setting-row"><div class="setting-copy"><strong>Information detail</strong><small>Choose how much weather data to show</small></div></div>',
