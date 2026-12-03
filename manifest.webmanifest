@@ -1,0 +1,19 @@
+{
+  "name": "HearthWeather",
+  "short_name": "HearthWeather",
+  "description": "A cozy, customizable weather app with live forecasts and weather maps.",
+  "start_url": "./hearth_weather.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f5f2",
+  "theme_color": "#457969",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
