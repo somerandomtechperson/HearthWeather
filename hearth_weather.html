@@ -73,8 +73,8 @@
 @media(prefers-reduced-motion:reduce){.hero #heroWeatherIcon,.weather-particles i{animation:none!important}}
 
 /* Theme-specific illustrated backgrounds */
-#themeDecor{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:paint;opacity:.96;transition:opacity .45s ease}
-.app{position:relative;z-index:1}
+body{isolation:isolate}
+#themeDecor{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:paint;opacity:.96;transition:opacity .45s ease}
 #themeDecor>div{position:absolute;inset:0;overflow:hidden}
 .theme-decor:before,.theme-decor:after{content:"";position:absolute;pointer-events:none}
 .decor-lights{position:absolute;left:0;right:0;top:8px;height:76px;display:flex;justify-content:space-around;align-items:flex-start;padding:0 2vw;opacity:.9}
