@@ -419,7 +419,7 @@ halloween:{bg:'#211a24',surface:'rgba(50,38,48,.9)',strong:'#342630',text:'#fff0
 spring:{bg:'#f5f5ed',surface:'rgba(255,255,255,.86)',strong:'#fff',text:'#3b4435',muted:'#7f8b70',line:'rgba(70,100,55,.12)',accent:'#7e9c61',hero:'#e1edc9',hero2:'#f0d9e1'},
 summer:{bg:'#f5f7ef',surface:'rgba(255,255,255,.86)',strong:'#fff',text:'#35412d',muted:'#78866c',line:'rgba(80,110,55,.12)',accent:'#b18a32',hero:'#f6e3a8',hero2:'#bde0d6'}
 };
-function holidayTheme(date=new Date()){const m=date.getMonth()+1,n=date.getDate();if(m===10&&n>=15&&n<=31)return'halloween';if(m===12&&n>=1&&n<=26)return'christmas';return null;}
+function holidayTheme(date=new Date()){const m=date.getMonth()+1,n=date.getDate();if(m===1&&n<=2)return'midnight';if(m===10&&n>=15&&n<=31)return'halloween';if(m===12&&n>=1&&n<=26)return'christmas';return null;}
 
 function updateThemeDecor(themeKey){
   let layer=document.getElementById('themeDecor');
@@ -476,7 +476,7 @@ function addExperienceUI(){const panel=document.querySelector('.settings-panel')
 '<h3>App experience</h3>',
 '<div class="setting-row"><div class="setting-copy"><strong>Information detail</strong><small>Choose how much weather data to show</small></div></div>',
 '<div class="mode-switch"><button type="button" data-detail-mode="simple">Simple</button><button type="button" data-detail-mode="advanced">Advanced</button></div>',
-'<div class="setting-row"><div class="setting-copy"><strong>Auto-switch holiday themes</strong><small>Use Halloween (Oct 15–31) and Christmas (Dec 1–26), then restore your usual theme</small></div><label class="switch"><input id="seasonalToggle" type="checkbox"><span></span></label></div>',
+'<div class="setting-row"><div class="setting-copy"><strong>Auto-switch holiday themes</strong><small>Use New Year (Jan 1–2), Halloween (Oct 15–31), and Christmas (Dec 1–26), then restore your usual theme</small></div><label class="switch"><input id="seasonalToggle" type="checkbox"><span></span></label></div>',
 '<div class="setting-row"><div class="setting-copy"><strong>Reduce animations</strong><small>Use calmer transitions and effects</small></div><label class="switch"><input id="motionToggle" type="checkbox"><span></span></label></div>',
 '<div class="setting-copy" style="margin-top:18px"><strong>Theme collection</strong><small>Pick a look for your weather</small></div>',
 '<div class="theme-swatches">',
@@ -536,7 +536,7 @@ function applyDetailMode(){document.querySelectorAll('[data-detail-mode]').forEa
 addExperienceUI();
 $('seasonalToggle').checked=!!experience.holidayAuto;$('motionToggle').checked=!!experience.reduceMotion;$('customBg').value=experience.custom.bg;$('customAccent').value=experience.custom.accent;$('customHero').value=experience.custom.hero;
 document.querySelectorAll('[data-detail-mode]').forEach(b=>b.addEventListener('click',()=>{experience.detailMode=b.dataset.detailMode;saveExperience();applyDetailMode();}));
-$('seasonalToggle').addEventListener('change',()=>{experience.holidayAuto=$('seasonalToggle').checked;saveExperience();applyExperienceTheme();if(weather)updateDayScene();showToast(experience.holidayAuto?'Holiday themes will switch automatically.':'Automatic holiday themes are off.');});
+$('seasonalToggle').addEventListener('change',()=>{experience.holidayAuto=$('seasonalToggle').checked;if(!experience.holidayAuto&&settings.theme==='seasonal')settings.theme='system';$('themeSetting').value=settings.theme;saveExperience();saveSettings();applyExperienceTheme();if(weather)updateDayScene();showToast(experience.holidayAuto?'Holiday themes will switch automatically.':'Automatic holiday themes are off.');});
 $('motionToggle').addEventListener('change',()=>{experience.reduceMotion=$('motionToggle').checked;saveExperience();document.documentElement.classList.toggle('reduce-motion',experience.reduceMotion);});
 document.querySelector('.theme-swatches').addEventListener('click',e=>{const b=e.target.closest('[data-preset]');if(!b)return;settings.theme=b.dataset.preset;saveSettings();$('themeSetting').value=settings.theme;applyExperienceTheme();document.querySelectorAll('.theme-swatch').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));showToast(b.dataset.preset+' theme applied.');});
 $('applyCustomTheme').addEventListener('click',()=>{experience.custom={bg:$('customBg').value,accent:$('customAccent').value,hero:$('customHero').value};settings.theme='custom';$('themeSetting').value='custom';saveExperience();saveSettings();applyExperienceTheme();showToast('Your custom theme is ready.');});
