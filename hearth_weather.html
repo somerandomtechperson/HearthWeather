@@ -185,6 +185,26 @@ body{isolation:isolate}
 @keyframes batFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(4deg)}}
 @keyframes flowerDrift{from{transform:translateY(3px) rotate(-8deg)}to{transform:translateY(-11px) rotate(8deg)}}
 @keyframes auroraFlow{from{transform:translateX(-4%) skewX(-3deg);opacity:.55}to{transform:translateX(5%) skewX(3deg);opacity:.9}}
+
+.weather-particles i:nth-child(4){left:29%;top:63%;animation-delay:-2.8s}
+.weather-particles i:nth-child(5){left:43%;top:16%;animation-delay:-5.2s}
+.weather-particles i:nth-child(6){left:54%;top:72%;animation-delay:-1.6s}
+.weather-particles i:nth-child(7){left:76%;top:46%;animation-delay:-3.7s}
+.weather-particles i:nth-child(8){left:92%;top:19%;animation-delay:-4.4s}
+.weather-particles i:nth-child(9){left:8%;top:72%;animation-delay:-2.2s}
+.weather-particles i:nth-child(10){left:36%;top:82%;animation-delay:-5.8s}
+.weather-particles i:nth-child(11){left:61%;top:31%;animation-delay:-3.2s}
+.weather-particles i:nth-child(12){left:72%;top:83%;animation-delay:-1.2s}
+.weather-particles i:nth-child(13){left:15%;top:49%;animation-delay:-4.9s}
+.weather-particles i:nth-child(14){left:87%;top:77%;animation-delay:-2.5s}
+.hero.scene-rain .weather-particles i:nth-child(3n){animation-duration:1.55s}
+.hero.scene-snow .weather-particles i:nth-child(3n){animation-duration:8s}
+:root.reduce-motion .hero .weather-atmosphere:before,
+:root.reduce-motion .hero .weather-atmosphere:after,
+:root.reduce-motion .theme-decor *,
+:root.reduce-motion .hour-item .hour-icon svg,
+:root.reduce-motion .day-icon svg{animation:none!important;transition:none!important}
+
 .reduce-motion .weather-atmosphere:before,.reduce-motion .weather-atmosphere:after,.reduce-motion .hour-icon svg,.reduce-motion .day-icon svg{animation:none!important}
 @media(prefers-reduced-motion:reduce){.weather-atmosphere:before,.weather-atmosphere:after,.hour-icon svg,.day-icon svg{animation:none!important}.widget-card{transition:none!important}}
 
