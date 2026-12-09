@@ -13,7 +13,7 @@ A cozy, customizable weather app inspired by the clarity of Apple Weather and Go
 - Custom background, accent, and hero colors
 - Responsive mobile layout with app-style bottom navigation
 - Saved locations, movable dashboard cards, and configurable widgets
-- Calendar-aware holiday themes that switch to Halloween and Christmas automatically, then restore your everyday theme
+- Calendar-aware New Year, Halloween, and Christmas themes that switch automatically, then restore your everyday theme
 - Animated Apple Weather- and Google Weather-inspired scenes for sunshine, clouds, rain, snow, storms, and clear nights, with reduced-motion support
 - Installable app shell with basic offline loading support
 - No API keys required
