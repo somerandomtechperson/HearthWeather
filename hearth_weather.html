@@ -335,7 +335,7 @@ body{background:radial-gradient(ellipse at 10% -4%,color-mix(in srgb,var(--accen
 .chart-axis{fill:var(--muted);font-size:9px}
 .chart-time{fill:var(--muted);font-size:10px}
 .chart-area{fill:url(#chartAreaFill);opacity:0;animation:chartAreaIn .8s .12s ease forwards}
-.chart-line{fill:none;stroke:var(--accent);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1100;stroke-dashoffset:1100;animation:chartDraw 1.2s cubic-bezier(.2,.7,.25,1) forwards;filter:drop-shadow(0 3px 3px color-mix(in srgb,var(--accent) 20%,transparent))}
+.chart-line{fill:none;stroke:var(--accent);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2400;stroke-dashoffset:2400;animation:chartDraw 1.2s cubic-bezier(.2,.7,.25,1) forwards;filter:drop-shadow(0 3px 3px color-mix(in srgb,var(--accent) 20%,transparent))}
 .chart-point{fill:var(--accent);stroke:var(--surface-strong);stroke-width:3}
 .chart-point-halo{fill:transparent;stroke:var(--accent);stroke-width:1;opacity:.3}
 .chart-legend{font-size:10px;justify-content:space-between}
@@ -372,7 +372,7 @@ body{background:radial-gradient(ellipse at 10% -4%,color-mix(in srgb,var(--accen
   .hero{grid-template-columns:minmax(0,1fr) 112px;min-height:0;padding:22px 18px 18px;gap:5px;border-radius:25px}
   .hero .location-title{font-size:27px;letter-spacing:-1.2px;overflow-wrap:anywhere}.hero .current-temp{font-size:clamp(69px,14vw,84px);letter-spacing:-5px}.hero .temp-unit{font-size:30px;margin-top:8px}
   .hero .hero-aside{min-height:180px;gap:8px}.hero-icon{height:105px;width:100%}.hero-visual-label{font-size:7px;letter-spacing:.8px}.hero-note{font-size:9px;padding:8px 9px;border-radius:12px}
-  .hero-quickstats{display:grid;grid-template-columns:1fr;gap:6px;margin-top:17px}.hero-stat{padding:7px 8px;border-radius:12px;gap:7px}.hero-stat-icon{width:20px;height:20px}.hero-stat-icon svg{width:17px;height:17px}.hero-stat small{font-size:7px}.hero-stat strong{font-size:11px}
+  .hero-quickstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:17px}.hero-stat{align-items:flex-start;flex-direction:column;padding:8px 8px;border-radius:12px;gap:5px}.hero-stat-icon{width:20px;height:20px}.hero-stat-icon svg{width:17px;height:17px}.hero-stat small{font-size:7px}.hero-stat strong{font-size:11px}
   .hero .highlow{font-size:10px;gap:7px}.feels-pill{padding-left:8px}.hero-live{font-size:7px;padding:5px 7px}.hero-topline{gap:6px}
   .day-brief{grid-template-columns:1fr;padding:18px;margin-bottom:15px;gap:15px;border-radius:21px}.day-brief h2{font-size:19px}.day-brief-metrics{grid-template-columns:1fr 1fr;gap:8px}.brief-metric{padding:10px}.brief-metric-icon{width:29px;height:29px}.brief-metric small{font-size:7px}.brief-metric strong{font-size:15px}.brief-metric em{font-size:8px}
   .dashboard{gap:11px}.widget-card,.widget-card.span-4,.widget-card.span-12{padding:16px 15px;border-radius:21px}.widget-card[data-widget="weekly"],.widget-card[data-widget="details"]{grid-column:span 2}.widget-header{margin-bottom:14px}.widget-title{font-size:12px}
@@ -447,7 +447,7 @@ body{background:radial-gradient(ellipse at 10% -4%,color-mix(in srgb,var(--accen
       <div class="hero-note" id="heroNote">A fresh forecast, made easy to read.</div>
     </div>
   </section>
-  <section class="day-brief" id="dayBrief" aria-label="Today's weather outlook">
+  <section class="day-brief" id="dayBrief" aria-label="Today's weather outlook" aria-live="polite">
     <div class="day-brief-copy">
       <div class="brief-kicker"><span class="brief-kicker-mark"></span>TODAY, AT A GLANCE</div>
       <h2 id="daySummaryTitle">A little look at the day ahead</h2>
@@ -622,7 +622,7 @@ function renderHourly(){
     const info=weatherInfo(code,day),label=idx===0?'Now':fmtHour(t);
     const rain=h.precipitation_probability?.[i],wind=h.wind_speed_10m?.[i];
     const extra=rain!=null&&rain>=15?'<span class="hour-extra-rain">↘ '+Math.round(rain)+'%</span>':'<span class="hour-extra-wind">'+(wind==null?'':esc(fmtWind(wind)))+'</span>';
-    return '<div class="hour-item '+(idx===0?'now':'')+'" aria-label="'+esc(label+', '+info.label+', '+fmtTemp(h.temperature_2m?.[i]))+'">'+
+    return '<div class="hour-item '+(idx===0?'now':'')+'" role="group" aria-label="'+esc(label+', '+info.label+', '+fmtTemp(h.temperature_2m?.[i]))+'">'+
       '<div class="hour-time">'+esc(label)+'</div>'+
       '<div class="hour-icon">'+iconSVG(info.icon,38)+'</div>'+
       '<div class="hour-temp">'+esc(fmtTemp(h.temperature_2m?.[i]))+'</div>'+
