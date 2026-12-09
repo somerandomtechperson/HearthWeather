@@ -4,6 +4,7 @@ A cozy, customizable weather app inspired by the clarity of Apple Weather and Go
 
 ## Features
 
+- A redesigned, animated current-conditions experience with live local time, quick weather stats, and a daily outlook summary
 - Live current conditions and a 24-hour forecast
 - 10-day outlook, precipitation chance, and hourly weather trends
 - Detailed conditions including feels-like temperature, humidity, wind, gusts, UV, visibility, pressure, dew point, and cloud cover
@@ -14,7 +15,8 @@ A cozy, customizable weather app inspired by the clarity of Apple Weather and Go
 - Responsive mobile layout with app-style bottom navigation
 - Saved locations, movable dashboard cards, and configurable widgets
 - Calendar-aware New Year, Halloween, and Christmas themes that switch automatically, then restore your everyday theme
-- Animated Apple Weather- and Google Weather-inspired scenes for sunshine, clouds, rain, snow, storms, and clear nights, with reduced-motion support
+- Layered, weather-aware animated scenes for sunshine, clouds, rain, snow, storms, and clear nights, with reduced-motion support
+- Polished hourly timeline, 10-day temperature bars, animated forecast chart, dynamic sunrise/sunset markers, and an air-quality scale
 - Installable app shell with basic offline loading support
 - No API keys required
 
