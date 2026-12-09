@@ -454,7 +454,7 @@ body{background:radial-gradient(ellipse at 10% -4%,color-mix(in srgb,var(--accen
       <p id="daySummaryText">Your forecast story will appear here once the latest conditions arrive.</p>
     </div>
     <div class="day-brief-metrics">
-      <div class="brief-metric"><span class="brief-metric-icon">↘</span><span><small>PEAK RAIN CHANCE</small><strong id="briefRain">--</strong><em id="briefRainTime">Next few hours</em></span></div>
+      <div class="brief-metric"><span class="brief-metric-icon">↘</span><span><small>PEAK PRECIPITATION CHANCE</small><strong id="briefRain">--</strong><em id="briefRainTime">Next few hours</em></span></div>
       <div class="brief-metric"><span class="brief-metric-icon">◷</span><span><small>SUNSET</small><strong id="briefSunset">--:--</strong><em id="briefDaylight">Daylight hours</em></span></div>
     </div>
   </section>
@@ -607,7 +607,7 @@ function renderHero(){
   $('daySummaryTitle').textContent=title;
   $('daySummaryText').textContent=copy;
   $('briefRain').textContent=chances.length?peakChance+'%':'—';
-  $('briefRainTime').textContent=peak.time?(peak.index===nextHours[0]?.i?'Around now':fmtHour(peak.time)):'No hourly data';
+  $('briefRainTime').textContent=peak.time?(peak.index===nextHours[0]?.i?'Around now':fmtHour(peak.time)):(chances.length?'No precipitation expected':'No hourly data');
   $('briefSunset').textContent=fmtClock(d.sunset?.[0]);
   $('briefDaylight').textContent=durationLabel(d.sunrise?.[0],d.sunset?.[0]);
 }
@@ -667,7 +667,7 @@ function renderSun(){
     $('pollenValue').textContent=Number.isFinite(pol)?pol.toFixed(1):'—';
     let label=!Number.isFinite(aqi)?'Air quality is available, but some measures were not reported.':aqi<=50?'Good air quality.':aqi<=100?'Moderate air quality; unusually sensitive people may notice effects.':aqi<=150?'Unhealthy for sensitive groups; consider limiting prolonged outdoor exertion.':'Air quality is poor; reduce prolonged outdoor exertion.';
     const quality=!Number.isFinite(aqi)?'unavailable':aqi<=50?'good':aqi<=100?'moderate':aqi<=150?'sensitive':'unhealthy';
-    $('airStatus').textContent=quality==='good'?'Good':quality==='moderate'?'Moderate':quality==='sensitive'?'Sensitive groups':'Elevated';
+    $('airStatus').textContent=quality==='good'?'Good':quality==='moderate'?'Moderate':quality==='sensitive'?'Sensitive groups':quality==='unhealthy'?'Unhealthy':'Unavailable';
     $('airStatus').dataset.quality=quality;
     const meter=Math.max(0,Math.min(100,Number.isFinite(aqi)?aqi/200*100:0));
     $('airMeterFill').style.width=meter+'%';
