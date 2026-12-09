@@ -9,11 +9,12 @@ A cozy, customizable weather app inspired by the clarity of Apple Weather and Go
 - Detailed conditions including feels-like temperature, humidity, wind, gusts, UV, visibility, pressure, dew point, and cloud cover
 - Air quality, pollen estimates, sunrise/sunset, moon phase, weather alerts, and interactive maps
 - Simple and advanced weather-information modes
-- Light, dark, midnight, ocean, sunset, aurora, seasonal, Christmas, Halloween, spring, and summer themes
+- Light, dark, midnight, ocean, sunset, aurora, Christmas, Halloween, spring, and summer themes
 - Custom background, accent, and hero colors
 - Responsive mobile layout with app-style bottom navigation
 - Saved locations, movable dashboard cards, and configurable widgets
-- Weather-aware animated hero scenes with reduced-motion support
+- Calendar-aware holiday themes that switch to Halloween and Christmas automatically, then restore your everyday theme
+- Animated Apple Weather- and Google Weather-inspired scenes for sunshine, clouds, rain, snow, storms, and clear nights, with reduced-motion support
 - Installable app shell with basic offline loading support
 - No API keys required
 
