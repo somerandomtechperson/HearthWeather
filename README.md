@@ -17,12 +17,19 @@ A cozy, customizable weather app inspired by the clarity of Apple Weather and Go
 - Calendar-aware New Year, Halloween, and Christmas themes that switch automatically, then restore your everyday theme
 - Layered, weather-aware animated scenes for sunshine, clouds, rain, snow, storms, and clear nights, with reduced-motion support
 - Polished hourly timeline, 10-day temperature bars, animated forecast chart, dynamic sunrise/sunset markers, and an air-quality scale
-- Installable app shell with basic offline loading support
+- Cross-platform installable PWA for Android, Samsung Internet, Chrome, Edge, and iPhone/iPad Safari, with device-specific install guidance
+- Native app-style display, platform icons, safe-area support, and versioned offline app-shell caching
 - No API keys required
+
+## Install it
+
+Serve the app over HTTPS. Open it in a supported browser and use the **Install** button when it appears, or the browser's own install option. On iPhone or iPad, open the HTTPS app in Safari, tap Share → Add to Home Screen, enable Open as Web App when available, then tap Add. Android and Samsung Internet provide their own install or Add to Home screen menu actions when the browser recognizes the PWA.
+
+The service worker provides an offline app shell; live forecasts, geocoding, maps, alerts, and air-quality data still need an internet connection.
 
 ## Run it
 
-Open [hearth_weather.html](./hearth_weather.html) in a modern browser, or serve the repository over HTTPS to enable installation and service-worker features. The root index.html redirects to the app page.
+Open [hearth_weather.html](./hearth_weather.html) in a modern browser for normal web use. PWA installation and service-worker features require HTTPS (or localhost during development). The root index.html redirects to the app page.
 
 ## Data and services
 

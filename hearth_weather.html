@@ -2,10 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Hearth Weather — Your little window to the sky</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#457969"><meta name="description" content="A cozy, customizable live weather dashboard with forecasts, weather details, and radar maps.">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#f3f5f2">
+<meta name="description" content="A cozy, customizable live weather dashboard with forecasts, weather details, and radar maps.">
+<meta name="application-name" content="Hearth Weather">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hearth Weather">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="preconnect" href="https://api.open-meteo.com">
 <link rel="preconnect" href="https://geocoding-api.open-meteo.com">
 <link rel="preconnect" href="https://server.arcgisonline.com">
@@ -389,6 +400,27 @@ body{background:radial-gradient(ellipse at 10% -4%,color-mix(in srgb,var(--accen
 }
 @media(prefers-reduced-motion:reduce){.status-dot:not(.offline),.widget-card,.hero-icon,.hour-icon svg,.day-icon svg,.chart-line,.chart-area{animation:none!important;transition:none!important;stroke-dashoffset:0!important;opacity:1!important;transform:none!important}}
 
+
+/* Install affordances and full-screen PWA safe areas */
+.install-quick-btn{min-height:42px;white-space:nowrap;font-weight:700}
+.install-quick-btn[hidden]{display:none!important}
+.install-card{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--surface-strong) 74%,var(--hero-a))}
+.install-card .setting-copy strong{font-size:13px}
+.install-card .setting-copy small{font-size:10px;line-height:1.55}
+.install-card .settings-actions{margin-top:12px}
+.install-card .settings-actions button{min-height:40px}
+.install-help{margin:12px 0 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-strong);color:var(--muted);font-size:11px;line-height:1.6}
+.install-help[hidden]{display:none!important}
+@supports (padding: max(0px)){
+  .app{padding-top:max(30px,calc(14px + env(safe-area-inset-top)));padding-bottom:calc(38px + env(safe-area-inset-bottom))}
+  .mobile-app-nav{bottom:calc(9px + env(safe-area-inset-bottom))}
+}
+@media(max-width:720px){
+  .install-quick-btn{height:40px;min-height:40px;padding:0 10px;font-size:10px}
+  .app{padding-top:max(13px,calc(8px + env(safe-area-inset-top)));padding-bottom:calc(105px + env(safe-area-inset-bottom))}
+}
+@media(display-mode:standalone){html{overscroll-behavior-y:contain}}
+
 </style>
 </head>
 <body>
@@ -408,6 +440,7 @@ body{background:radial-gradient(ellipse at 10% -4%,color-mix(in srgb,var(--accen
       <div id="suggestions" class="suggestions" role="listbox" aria-label="Location results"></div>
     </div>
     <div class="top-actions">
+      <button class="soft-btn install-quick-btn" id="installQuickBtn" type="button" hidden aria-label="Install Hearth Weather"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m-4-4 4 4 4-4"/><path d="M5 16v4h14v-4"/></svg>Install</button>
       <button class="icon-btn" id="locateBtn" title="Use my location" aria-label="Use my location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke-linecap="round"/></svg></button>
       <button class="icon-btn" id="settingsBtn" title="Customize dashboard" aria-label="Customize dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"/><path d="m19.4 13.4 1.1.9-1.6 2.8-1.4-.5a7.8 7.8 0 0 1-1.7 1l-.2 1.5h-3.2l-.3-1.5a7.9 7.9 0 0 1-1.7-1l-1.4.5-1.6-2.8 1.1-.9a7.7 7.7 0 0 1 0-2l-1.1-.9 1.6-2.8 1.4.5a7.8 7.8 0 0 1 1.7-1l.3-1.5h3.2l.2 1.5a7.8 7.8 0 0 1 1.7 1l1.4-.5 1.6 2.8-1.1.9a7.7 7.7 0 0 1 0 2Z" stroke-linejoin="round"/></svg></button>
     </div>
@@ -802,6 +835,8 @@ function applyExperienceTheme(){
   else if(experience.holidayAuto){const holiday=holidayTheme();if(holiday)key=holiday;}
   if(key==='system')key=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
   updateThemeDecor(key);
+  const themeColorMeta=document.querySelector('meta[name="theme-color"]');
+  if(themeColorMeta)themeColorMeta.setAttribute('content',key==='custom'?experience.custom.bg:(PRESETS[key]||PRESETS.light).bg);
   const root=document.documentElement;
   if(key==='custom'){
     const c=experience.custom;
@@ -843,8 +878,11 @@ function addExperienceUI(){const panel=document.querySelector('.settings-panel')
 '<div class="setting-copy" style="margin-top:18px"><strong>Build your own theme</strong><small>Choose background, accent and hero colors</small></div>',
 '<div class="custom-colors"><label>Background<input id="customBg" type="color"></label><label>Accent<input id="customAccent" type="color"></label><label>Hero<input id="customHero" type="color"></label></div>',
 '<div class="settings-actions"><button type="button" id="applyCustomTheme" class="primary">Apply custom theme</button></div>',
-'<div class="setting-copy" style="margin-top:18px"><strong>Install HearthWeather</strong><small>Add the app to your home screen or Chromebook shelf</small></div>',
-'<div class="settings-actions"><button type="button" id="installApp" class="primary">Install app</button></div>'
+'<div class="install-card" id="installCard">',
+'<div class="setting-copy"><strong id="installTitle">Install Hearth Weather</strong><small id="installStatus">Add Hearth Weather to your device for a focused, app-like window.</small></div>',
+'<div class="settings-actions"><button type="button" id="installApp" class="primary">Install app</button></div>',
+'<p id="installHelp" class="install-help" role="status" aria-live="polite" hidden></p>',
+'</div>'
 ].join('');panel.insertBefore(s,about);
 const nav=document.createElement('nav');nav.className='mobile-app-nav';nav.setAttribute('aria-label','App navigation');nav.innerHTML='<button data-appnav="today" class="active"><span>⌂</span>Today</button><button data-appnav="forecast"><span>◷</span>Forecast</button><button data-appnav="radar"><span>⌖</span>Radar</button><button data-appnav="settings"><span>⚙</span>Settings</button>';document.body.appendChild(nav);
 const theme=$('themeSetting');[['midnight','Midnight'],['ocean','Ocean'],['sunset','Sunset'],['aurora','Aurora'],['christmas','Christmas'],['halloween','Halloween'],['spring','Spring'],['summer','Summer'],['seasonal','Automatic holiday themes'],['custom','Custom']].forEach(([v,l])=>{if(![...theme.options].some(o=>o.value===v))theme.add(new Option(l,v));});
@@ -883,6 +921,93 @@ function updateDayScene(){
 }
 function applyDetailMode(){document.querySelectorAll('[data-detail-mode]').forEach(b=>b.classList.toggle('active',b.dataset.detailMode===experience.detailMode));const keep=experience.detailMode==='simple'?new Set(['feels','humidity','wind','uv']):null;document.querySelectorAll('#detailGrid .detail-tile').forEach((tile,i)=>{tile.hidden=!!keep&&!keep.has(DETAIL_DEFS[i]?.[0]);});}
 addExperienceUI();
+let deferredInstallPrompt=null;
+const installDisplayMode=window.matchMedia?window.matchMedia('(display-mode: standalone)'):null;
+function isHearthInstalled(){
+  return !!(installDisplayMode&&installDisplayMode.matches)||navigator.standalone===true||document.referrer.startsWith('android-app://');
+}
+function isAppleTouchDevice(){
+  return /iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+}
+function installInstructions(){
+  const ua=navigator.userAgent||'';
+  if(!window.isSecureContext)return 'Hearth Weather needs to be opened from its HTTPS website to install as a full app and enable its offline app shell. A local file or ordinary HTTP page cannot register the service worker.';
+  if(isAppleTouchDevice())return 'On your iPhone or iPad: open Hearth Weather in Safari, tap Share, choose Add to Home Screen, turn on Open as Web App when that option appears, then tap Add. If the action is missing, scroll down in the Share sheet or add it from Edit Actions.';
+  if(/SamsungBrowser/i.test(ua))return 'In Samsung Internet, tap the + icon in the address bar and choose Home screen. You can also open the browser menu (⋮) and choose Add page → Home screen.';
+  if(/Edg\//i.test(ua))return 'In Microsoft Edge on Windows, select the Install icon in the address bar, or open Settings and more (⋯) → Apps → Install this site as an app.';
+  if(/Chrome|Chromium/i.test(ua)&&!/Android/i.test(ua))return 'In Chrome on Windows or Chromebook, select the Install icon in the address bar. You can also open ⋮ → Cast, save and share → Install page as app.';
+  if(/Android/i.test(ua))return 'In Chrome on Android, open the browser menu (⋮) and choose Install app or Add to Home screen. In Samsung Internet, use the + icon or Menu → Add page → Home screen.';
+  return 'Open your browser menu and look for Install app, Install this site, or Add to Home Screen. Install options vary by browser. Hearth Weather must be served over HTTPS for its full PWA and offline features.';
+}
+function refreshInstallUI(){
+  const button=$('installApp'),quick=$('installQuickBtn'),status=$('installStatus'),help=$('installHelp');
+  if(!button||!status||!help)return;
+  const installed=isHearthInstalled();
+  if(installed){
+    button.textContent='Already installed';
+    button.disabled=true;
+    status.textContent='Hearth Weather is installed on this device. Launch it from your app list or home screen.';
+    help.hidden=true;
+    if(quick)quick.hidden=true;
+    return;
+  }
+  button.disabled=false;
+  if(quick){quick.hidden=false;quick.disabled=false;quick.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m-4-4 4 4 4-4"/><path d="M5 16v4h14v-4"/></svg>Install';}
+  if(deferredInstallPrompt){
+    button.textContent='Install app';
+    status.textContent='Your browser can install Hearth Weather as a separate app.';
+    help.hidden=true;
+  }else if(!window.isSecureContext){
+    button.textContent='Install requirements';
+    status.textContent='Open the HTTPS version of Hearth Weather to enable app installation and offline support.';
+  }else if(isAppleTouchDevice()){
+    button.textContent='Show iPhone / iPad steps';
+    status.textContent='iPhone and iPad use Safari’s Add to Home Screen flow instead of the Chromium install prompt.';
+  }else if(/SamsungBrowser/i.test(navigator.userAgent||'')){
+    button.textContent='Show Samsung steps';
+    status.textContent='Samsung Internet can add Hearth Weather to your home screen from its + button or browser menu.';
+  }else{
+    button.textContent='Show install steps';
+    status.textContent='Use the browser install prompt when it appears, or follow the device-specific steps.';
+  }
+}
+function showInstallInstructions(){
+  const help=$('installHelp');
+  if(help){help.textContent=installInstructions();help.hidden=false;}
+}
+async function requestHearthInstall(){
+  if(isHearthInstalled()){refreshInstallUI();return;}
+  if(!deferredInstallPrompt){showInstallInstructions();return;}
+  const promptEvent=deferredInstallPrompt;
+  deferredInstallPrompt=null;
+  try{
+    await promptEvent.prompt();
+    const choice=await promptEvent.userChoice;
+    if(choice&&choice.outcome==='accepted')showToast('Hearth Weather is being installed.');
+    else showToast('Install dismissed. You can install Hearth Weather later.');
+  }catch(error){
+    console.warn('Hearth Weather install prompt was unavailable.',error);
+    showInstallInstructions();
+  }
+  refreshInstallUI();
+}
+$('installApp').addEventListener('click',requestHearthInstall);
+$('installQuickBtn').addEventListener('click',requestHearthInstall);
+window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();
+  deferredInstallPrompt=event;
+  refreshInstallUI();
+});
+window.addEventListener('appinstalled',()=>{
+  deferredInstallPrompt=null;
+  refreshInstallUI();
+  showToast('Hearth Weather is installed.');
+});
+if(installDisplayMode){
+  if(installDisplayMode.addEventListener)installDisplayMode.addEventListener('change',refreshInstallUI);
+  else if(installDisplayMode.addListener)installDisplayMode.addListener(refreshInstallUI);
+}
+refreshInstallUI();
 $('seasonalToggle').checked=!!experience.holidayAuto;$('motionToggle').checked=!!experience.reduceMotion;$('customBg').value=experience.custom.bg;$('customAccent').value=experience.custom.accent;$('customHero').value=experience.custom.hero;
 document.querySelectorAll('[data-detail-mode]').forEach(b=>b.addEventListener('click',()=>{experience.detailMode=b.dataset.detailMode;saveExperience();applyDetailMode();}));
 $('seasonalToggle').addEventListener('change',()=>{experience.holidayAuto=$('seasonalToggle').checked;if(!experience.holidayAuto&&settings.theme==='seasonal')settings.theme='system';$('themeSetting').value=settings.theme;saveExperience();saveSettings();applyExperienceTheme();if(weather)updateDayScene();showToast(experience.holidayAuto?'Holiday themes will switch automatically.':'Automatic holiday themes are off.');});
@@ -898,7 +1023,15 @@ applyExperienceTheme();applyDetailMode();if(weather)updateDayScene();
 let activeHolidayTheme=holidayTheme();
 setInterval(()=>{const nextHolidayTheme=holidayTheme();if(nextHolidayTheme!==activeHolidayTheme){activeHolidayTheme=nextHolidayTheme;applyExperienceTheme();if(weather)updateDayScene();}},15*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){activeHolidayTheme=holidayTheme();applyExperienceTheme();if(weather)updateDayScene();}});
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if('serviceWorker' in navigator)window.addEventListener('load',async()=>{
+  if(!window.isSecureContext)return;
+  try{
+    const registration=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+    registration.update().catch(()=>{});
+  }catch(error){
+    console.warn('Hearth Weather could not register its offline app shell.',error);
+  }
+});
 
 })();
 </script>
