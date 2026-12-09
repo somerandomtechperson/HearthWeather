@@ -139,6 +139,55 @@ body{isolation:isolate}
 @media(prefers-reduced-motion:reduce){#themeDecor *{animation:none!important}}
 @media(max-width:720px){.decor-wreath{top:72px;right:10px;width:105px}.decor-tree{left:0;bottom:82px;transform:scale(.72);transform-origin:bottom left}.decor-gifts{right:8px;bottom:90px;transform:scale(.75);transform-origin:bottom right}.decor-lights{height:48px}.decor-lights i{transform:scale(.8)}.decor-moon,.decor-sun,.decor-crescent{transform:scale(.75);transform-origin:top right}}
 
+
+/* Richer forecast atmosphere: motion is decorative and never blocks interaction. */
+.hero-copy,.hero-aside{position:relative;z-index:1}
+.weather-atmosphere{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;border-radius:inherit}
+.weather-atmosphere:before,.weather-atmosphere:after{content:"";position:absolute;pointer-events:none}
+.hero.scene-clear .weather-atmosphere:before{width:360px;height:360px;right:2%;top:-43%;border-radius:50%;background:radial-gradient(circle,#fff9cebb 0%,#fff5bd72 24%,#fff5bd00 69%);animation:sunBreathe 9s ease-in-out infinite}
+.hero.scene-clear .weather-atmosphere:after{width:44%;height:80%;right:0;bottom:-45%;border-radius:50%;background:radial-gradient(ellipse,#fff8d455 0%,transparent 69%);filter:blur(15px);animation:sunDrift 16s ease-in-out infinite alternate}
+.hero.scene-cloud .weather-atmosphere:before{width:75%;height:90%;left:-11%;top:3%;background:radial-gradient(ellipse at 27% 48%,#ffffff75 0 13%,transparent 48%),radial-gradient(ellipse at 58% 42%,#ffffff64 0 17%,transparent 52%),radial-gradient(ellipse at 78% 60%,#ffffff50 0 14%,transparent 45%);filter:blur(15px);animation:cloudDrift 28s ease-in-out infinite alternate}
+.hero.scene-cloud .weather-atmosphere:after{width:62%;height:75%;right:-15%;bottom:-24%;background:radial-gradient(ellipse,#ffffff48 0%,transparent 69%);filter:blur(18px);animation:cloudDrift 35s ease-in-out infinite alternate-reverse}
+.hero.scene-rain .weather-atmosphere:before{inset:-30%;background:repeating-linear-gradient(105deg,transparent 0 27px,#ffffff20 28px 30px,transparent 31px 53px);opacity:.62;animation:rainSweep 1.35s linear infinite}
+.hero.scene-rain .weather-atmosphere:after{inset:0;background:linear-gradient(115deg,transparent 20%,#d9efff18 52%,transparent 78%);animation:rainGlow 5s ease-in-out infinite}
+.hero.scene-snow .weather-atmosphere:before{inset:-10%;background-image:radial-gradient(circle,#ffffffb8 0 1.5px,transparent 2.5px),radial-gradient(circle,#ffffff9c 0 2px,transparent 3px);background-size:58px 58px,91px 91px;background-position:0 0,24px 31px;animation:snowDrift 14s linear infinite}
+.hero.scene-snow .weather-atmosphere:after{width:54%;height:65%;right:-8%;top:-15%;background:radial-gradient(ellipse,#ffffff64 0%,transparent 70%);filter:blur(19px);animation:cloudDrift 22s ease-in-out infinite alternate}
+.hero.scene-storm .weather-atmosphere:before{inset:0;background:radial-gradient(ellipse at 78% 17%,#e4eaff55 0%,transparent 38%);opacity:.3;animation:stormGlow 8s ease-in-out infinite}
+.hero.scene-storm .weather-atmosphere:after{width:50%;height:80%;right:4%;top:-36%;background:radial-gradient(ellipse,#aebce555 0%,transparent 70%);filter:blur(15px)}
+.hero.scene-night .weather-atmosphere:before{inset:0;background-image:radial-gradient(circle at 14% 23%,#ffffffc9 0 1px,transparent 2px),radial-gradient(circle at 39% 68%,#ffffffad 0 1px,transparent 2px),radial-gradient(circle at 72% 21%,#ffffffc9 0 1px,transparent 2px),radial-gradient(circle at 88% 61%,#ffffffa0 0 1px,transparent 2px),radial-gradient(circle at 58% 43%,#ffffff95 0 1px,transparent 2px);animation:starTwinkle 6s ease-in-out infinite alternate}
+.hero.scene-night .weather-atmosphere:after{width:280px;height:280px;right:8%;top:-35%;border-radius:50%;background:radial-gradient(circle,#a6c6ff35 0%,transparent 67%);filter:blur(8px);animation:moonGlow 7s ease-in-out infinite}
+.hero.scene-cloud #heroWeatherIcon,.hero.scene-night #heroWeatherIcon{animation:weatherFloat 7s ease-in-out infinite}
+.widget-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+@media(hover:hover){.widget-card:not(.dragging):hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 32%,var(--line));box-shadow:0 20px 42px rgba(31,58,43,.12)}}
+.hour-icon svg,.day-icon svg{transform-origin:50% 55%;animation:forecastIconFloat 5.5s ease-in-out infinite}
+.hour-item:nth-child(3n) .hour-icon svg{animation-delay:-1.8s}
+.hour-item:nth-child(3n + 1) .hour-icon svg{animation-delay:-3.4s}
+@keyframes sunBreathe{0%,100%{transform:scale(.94);opacity:.72}50%{transform:scale(1.07);opacity:1}}
+@keyframes sunDrift{from{transform:translateX(-12px)}to{transform:translateX(18px)}}
+@keyframes cloudDrift{from{transform:translateX(-16px)}to{transform:translateX(24px)}}
+@keyframes rainSweep{from{transform:translate3d(-18px,-12px,0)}to{transform:translate3d(18px,18px,0)}}
+@keyframes rainGlow{0%,100%{opacity:.18}50%{opacity:.55}}
+@keyframes snowDrift{from{transform:translate3d(0,-18px,0)}to{transform:translate3d(12px,24px,0)}}
+@keyframes stormGlow{0%,86%,100%{opacity:.2}88%,91%{opacity:.62}89%,90%{opacity:.28}}
+@keyframes starTwinkle{from{opacity:.3}to{opacity:.9}}
+@keyframes moonGlow{0%,100%{opacity:.35;transform:scale(.95)}50%{opacity:.75;transform:scale(1.05)}}
+@keyframes forecastIconFloat{0%,100%{transform:translateY(1px)}50%{transform:translateY(-3px)}}
+.theme-decor--christmas .decor-tree{transform-origin:50% 100%;animation:treeSway 9s ease-in-out infinite alternate}
+.theme-decor--christmas .decor-gifts{animation:giftBob 4.5s ease-in-out infinite}
+.theme-decor--halloween .decor-bats i{animation:batFloat 4s ease-in-out infinite}
+.theme-decor--halloween .decor-bats i:nth-child(2){animation-delay:-1.4s}
+.theme-decor--halloween .decor-bats i:nth-child(3){animation-delay:-2.7s}
+.theme-decor--spring .decor-flower{animation:flowerDrift 8s ease-in-out infinite alternate}
+.theme-decor--summer .decor-sun{animation:sunBreathe 8s ease-in-out infinite}
+.theme-decor--aurora .decor-aurora{animation:auroraFlow 13s ease-in-out infinite alternate}
+@keyframes treeSway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+@keyframes giftBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes batFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+@keyframes flowerDrift{from{transform:translateY(3px) rotate(-8deg)}to{transform:translateY(-11px) rotate(8deg)}}
+@keyframes auroraFlow{from{transform:translateX(-4%) skewX(-3deg);opacity:.55}to{transform:translateX(5%) skewX(3deg);opacity:.9}}
+.reduce-motion .weather-atmosphere:before,.reduce-motion .weather-atmosphere:after,.reduce-motion .hour-icon svg,.reduce-motion .day-icon svg{animation:none!important}
+@media(prefers-reduced-motion:reduce){.weather-atmosphere:before,.weather-atmosphere:after,.hour-icon svg,.day-icon svg{animation:none!important}.widget-card{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -335,8 +384,8 @@ setInterval(()=>loadWeather({silent:true}),10*60*1000);
 
 /* Expanded HearthWeather experience layer */
 const EXPKEY='hearth.experience.v1';
-let experience={detailMode:'simple',seasonal:false,reduceMotion:false,custom:{bg:'#f3f5f2',accent:'#457969',hero:'#dcebe2'}};
-try{experience=Object.assign(experience,JSON.parse(localStorage.getItem(EXPKEY)||'{}'));}catch(_){}
+let experience={detailMode:'simple',holidayAuto:true,reduceMotion:false,custom:{bg:'#f3f5f2',accent:'#457969',hero:'#dcebe2'}};
+try{const savedExperience=JSON.parse(localStorage.getItem(EXPKEY)||'{}');experience=Object.assign(experience,savedExperience);if(typeof savedExperience.holidayAuto!=='boolean')experience.holidayAuto=true;}catch(_){}
 function saveExperience(){try{localStorage.setItem(EXPKEY,JSON.stringify(experience));}catch(_){}}
 const PRESETS={
 light:{bg:'#f3f5f2',surface:'rgba(255,255,255,.82)',strong:'#fff',text:'#25312d',muted:'#718079',line:'rgba(53,80,65,.12)',accent:'#457969',hero:'#dcebe2',hero2:'#c3dcd2'},
@@ -350,14 +399,14 @@ halloween:{bg:'#211a24',surface:'rgba(50,38,48,.9)',strong:'#342630',text:'#fff0
 spring:{bg:'#f5f5ed',surface:'rgba(255,255,255,.86)',strong:'#fff',text:'#3b4435',muted:'#7f8b70',line:'rgba(70,100,55,.12)',accent:'#7e9c61',hero:'#e1edc9',hero2:'#f0d9e1'},
 summer:{bg:'#f5f7ef',surface:'rgba(255,255,255,.86)',strong:'#fff',text:'#35412d',muted:'#78866c',line:'rgba(80,110,55,.12)',accent:'#b18a32',hero:'#f6e3a8',hero2:'#bde0d6'}
 };
-function holidayTheme(){const d=new Date(),m=d.getMonth()+1,n=d.getDate();if(m===10&&n>=15)return'halloween';if(m===12)return'christmas';if(m===1&&n<=2)return'midnight';if(m>=3&&m<=5)return'spring';if(m>=6&&m<=8)return'summer';return'light';}
+function holidayTheme(date=new Date()){const m=date.getMonth()+1,n=date.getDate();if(m===10&&n>=15&&n<=31)return'halloween';if(m===12&&n>=1&&n<=26)return'christmas';return null;}
 
 function updateThemeDecor(themeKey){
   let layer=document.getElementById('themeDecor');
   if(!layer){layer=document.createElement('div');layer.id='themeDecor';layer.setAttribute('aria-hidden','true');document.body.prepend(layer);}
   let key=themeKey;
   if(key==='system')key=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-  if(key==='seasonal')key=holidayTheme();
+  if(key==='seasonal')key=holidayTheme()||'system';
   const lights='<div class="decor-lights">'+ '<i></i>'.repeat(18) +'</div>';
   const stars='<div class="decor-stars">'+ '<i></i>'.repeat(18) +'</div>';
   const scenes={
@@ -378,12 +427,36 @@ function updateThemeDecor(themeKey){
   document.documentElement.classList.toggle('reduce-motion',!!experience.reduceMotion);
 }
 
-function applyExperienceTheme(){let key=settings.theme;if(key==='system')key=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(key==='seasonal')key=holidayTheme();updateThemeDecor(key);const root=document.documentElement;if(key==='custom'){const c=experience.custom;root.dataset.theme='custom';root.style.setProperty('--bg',c.bg);root.style.setProperty('--surface','rgba(255,255,255,.84)');root.style.setProperty('--surface-strong','#fff');root.style.setProperty('--text','#26332d');root.style.setProperty('--muted','#718079');root.style.setProperty('--line','rgba(53,80,65,.13)');root.style.setProperty('--accent',c.accent);root.style.setProperty('--hero-a',c.hero);root.style.setProperty('--hero-b',c.hero);return;}const p=PRESETS[key]||PRESETS.light;root.dataset.theme=key;for(const [k,v] of Object.entries({bg:p.bg,surface:p.surface,'surface-strong':p.strong,text:p.text,muted:p.muted,line:p.line,accent:p.accent,'hero-a':p.hero,'hero-b':p.hero2}))root.style.setProperty('--'+k,v);}
+function applyExperienceTheme(){
+  let key=settings.theme;
+  if(key==='seasonal')key=holidayTheme()||'system';
+  else if(experience.holidayAuto){const holiday=holidayTheme();if(holiday)key=holiday;}
+  if(key==='system')key=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  updateThemeDecor(key);
+  const root=document.documentElement;
+  if(key==='custom'){
+    const c=experience.custom;
+    root.dataset.theme='custom';
+    root.style.setProperty('--bg',c.bg);
+    root.style.setProperty('--surface','rgba(255,255,255,.84)');
+    root.style.setProperty('--surface-strong','#fff');
+    root.style.setProperty('--text','#26332d');
+    root.style.setProperty('--muted','#718079');
+    root.style.setProperty('--line','rgba(53,80,65,.13)');
+    root.style.setProperty('--accent',c.accent);
+    root.style.setProperty('--hero-a',c.hero);
+    root.style.setProperty('--hero-b',c.hero);
+    return;
+  }
+  const p=PRESETS[key]||PRESETS.light;
+  root.dataset.theme=key;
+  for(const [k,v] of Object.entries({bg:p.bg,surface:p.surface,'surface-strong':p.strong,text:p.text,muted:p.muted,line:p.line,accent:p.accent,'hero-a':p.hero,'hero-b':p.hero2}))root.style.setProperty('--'+k,v);
+}
 function addExperienceUI(){const panel=document.querySelector('.settings-panel'),about=panel.querySelector('.settings-section:last-of-type'),s=document.createElement('section');s.className='settings-section';s.innerHTML=[
 '<h3>App experience</h3>',
 '<div class="setting-row"><div class="setting-copy"><strong>Information detail</strong><small>Choose how much weather data to show</small></div></div>',
 '<div class="mode-switch"><button type="button" data-detail-mode="simple">Simple</button><button type="button" data-detail-mode="advanced">Advanced</button></div>',
-'<div class="setting-row"><div class="setting-copy"><strong>Seasonal themes</strong><small>Suggest a holiday or seasonal look automatically</small></div><label class="switch"><input id="seasonalToggle" type="checkbox"><span></span></label></div>',
+'<div class="setting-row"><div class="setting-copy"><strong>Auto-switch holiday themes</strong><small>Use Halloween (Oct 15–31) and Christmas (Dec 1–26), then restore your usual theme</small></div><label class="switch"><input id="seasonalToggle" type="checkbox"><span></span></label></div>',
 '<div class="setting-row"><div class="setting-copy"><strong>Reduce animations</strong><small>Use calmer transitions and effects</small></div><label class="switch"><input id="motionToggle" type="checkbox"><span></span></label></div>',
 '<div class="setting-copy" style="margin-top:18px"><strong>Theme collection</strong><small>Pick a look for your weather</small></div>',
 '<div class="theme-swatches">',
@@ -405,14 +478,45 @@ function addExperienceUI(){const panel=document.querySelector('.settings-panel')
 '<div class="settings-actions"><button type="button" id="installApp" class="primary">Install app</button></div>'
 ].join('');panel.insertBefore(s,about);
 const nav=document.createElement('nav');nav.className='mobile-app-nav';nav.setAttribute('aria-label','App navigation');nav.innerHTML='<button data-appnav="today" class="active"><span>⌂</span>Today</button><button data-appnav="forecast"><span>◷</span>Forecast</button><button data-appnav="radar"><span>⌖</span>Radar</button><button data-appnav="settings"><span>⚙</span>Settings</button>';document.body.appendChild(nav);
-const theme=$('themeSetting');[['midnight','Midnight'],['ocean','Ocean'],['sunset','Sunset'],['aurora','Aurora'],['christmas','Christmas'],['halloween','Halloween'],['spring','Spring'],['summer','Summer'],['seasonal','Automatic seasonal'],['custom','Custom']].forEach(([v,l])=>{if(![...theme.options].some(o=>o.value===v))theme.add(new Option(l,v));});
+const theme=$('themeSetting');[['midnight','Midnight'],['ocean','Ocean'],['sunset','Sunset'],['aurora','Aurora'],['christmas','Christmas'],['halloween','Halloween'],['spring','Spring'],['summer','Summer'],['seasonal','Automatic holiday themes'],['custom','Custom']].forEach(([v,l])=>{if(![...theme.options].some(o=>o.value===v))theme.add(new Option(l,v));});
 }
-function updateDayScene(){if(!weather)return;const hero=document.querySelector('.hero'),c=weather.current,code=num(c.weather_code);hero.classList.remove('scene-clear','scene-cloud','scene-rain','scene-snow','scene-storm','scene-night');let scene='scene-cloud';if(!c.is_day)scene='scene-night';else if([95,96,99].includes(code))scene='scene-storm';else if([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code))scene='scene-rain';else if([71,73,75,77,85,86].includes(code))scene='scene-snow';else if(code<=1)scene='scene-clear';hero.classList.add(scene);if(!hero.querySelector('.weather-particles')){const particles=document.createElement('div');particles.className='weather-particles';particles.setAttribute('aria-hidden','true');particles.innerHTML='<i></i><i></i><i></i>';hero.prepend(particles);}let mood=hero.querySelector('.day-mood');if(!mood){mood=document.createElement('div');mood.className='day-mood';$('heroEyebrow').after(mood);}const date=new Date(weather.current.time),dateText=date.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'}),h=experience.seasonal?' · '+holidayTheme()+' season':'';mood.innerHTML='<span class="mood-dot"></span>'+esc(dateText+' · '+weatherInfo(code,!!c.is_day).label+h);}
+function updateDayScene(){
+  if(!weather)return;
+  const hero=document.querySelector('.hero'),c=weather.current,code=num(c.weather_code);
+  hero.classList.remove('scene-clear','scene-cloud','scene-rain','scene-snow','scene-storm','scene-night');
+  let scene='scene-cloud';
+  if(!c.is_day)scene='scene-night';
+  else if([95,96,99].includes(code))scene='scene-storm';
+  else if([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code))scene='scene-rain';
+  else if([71,73,75,77,85,86].includes(code))scene='scene-snow';
+  else if(code<=1)scene='scene-clear';
+  hero.classList.add(scene);
+  if(!hero.querySelector('.weather-atmosphere')){
+    const atmosphere=document.createElement('div');
+    atmosphere.className='weather-atmosphere';
+    atmosphere.setAttribute('aria-hidden','true');
+    hero.prepend(atmosphere);
+  }
+  if(!hero.querySelector('.weather-particles')){
+    const particles=document.createElement('div');
+    particles.className='weather-particles';
+    particles.setAttribute('aria-hidden','true');
+    particles.innerHTML='<i></i>'.repeat(14);
+    hero.prepend(particles);
+  }
+  let mood=hero.querySelector('.day-mood');
+  if(!mood){mood=document.createElement('div');mood.className='day-mood';$('heroEyebrow').after(mood);}
+  const date=new Date(weather.current.time);
+  const dateText=date.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'});
+  const holiday=holidayTheme();
+  const holidayNote=holiday&&(experience.holidayAuto||settings.theme==='seasonal')?' · '+holiday+' season':'';
+  mood.innerHTML='<span class="mood-dot"></span>'+esc(dateText+' · '+weatherInfo(code,!!c.is_day).label+holidayNote);
+}
 function applyDetailMode(){document.querySelectorAll('[data-detail-mode]').forEach(b=>b.classList.toggle('active',b.dataset.detailMode===experience.detailMode));const keep=experience.detailMode==='simple'?new Set(['feels','humidity','wind','uv']):null;document.querySelectorAll('#detailGrid .detail-tile').forEach((tile,i)=>{tile.hidden=!!keep&&!keep.has(DETAIL_DEFS[i]?.[0]);});}
 addExperienceUI();
-$('seasonalToggle').checked=!!experience.seasonal;$('motionToggle').checked=!!experience.reduceMotion;$('customBg').value=experience.custom.bg;$('customAccent').value=experience.custom.accent;$('customHero').value=experience.custom.hero;
+$('seasonalToggle').checked=!!experience.holidayAuto;$('motionToggle').checked=!!experience.reduceMotion;$('customBg').value=experience.custom.bg;$('customAccent').value=experience.custom.accent;$('customHero').value=experience.custom.hero;
 document.querySelectorAll('[data-detail-mode]').forEach(b=>b.addEventListener('click',()=>{experience.detailMode=b.dataset.detailMode;saveExperience();applyDetailMode();}));
-$('seasonalToggle').addEventListener('change',()=>{experience.seasonal=$('seasonalToggle').checked;settings.theme=experience.seasonal?'seasonal':'system';saveExperience();saveSettings();$('themeSetting').value=settings.theme;applyExperienceTheme();if(weather)updateDayScene();});
+$('seasonalToggle').addEventListener('change',()=>{experience.holidayAuto=$('seasonalToggle').checked;saveExperience();applyExperienceTheme();if(weather)updateDayScene();showToast(experience.holidayAuto?'Holiday themes will switch automatically.':'Automatic holiday themes are off.');});
 $('motionToggle').addEventListener('change',()=>{experience.reduceMotion=$('motionToggle').checked;saveExperience();document.documentElement.classList.toggle('reduce-motion',experience.reduceMotion);});
 document.querySelector('.theme-swatches').addEventListener('click',e=>{const b=e.target.closest('[data-preset]');if(!b)return;settings.theme=b.dataset.preset;saveSettings();$('themeSetting').value=settings.theme;applyExperienceTheme();document.querySelectorAll('.theme-swatch').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));showToast(b.dataset.preset+' theme applied.');});
 $('applyCustomTheme').addEventListener('click',()=>{experience.custom={bg:$('customBg').value,accent:$('customAccent').value,hero:$('customHero').value};settings.theme='custom';$('themeSetting').value='custom';saveExperience();saveSettings();applyExperienceTheme();showToast('Your custom theme is ready.');});
@@ -422,6 +526,9 @@ const baseDetailsRender=renderDetails;renderDetails=function(){baseDetailsRender
 const baseAllRender=renderAll;renderAll=function(){baseAllRender();updateDayScene();};
 const baseApplySettings=applySettings;applySettings=function(){baseApplySettings();applyExperienceTheme();};
 applyExperienceTheme();applyDetailMode();if(weather)updateDayScene();
+let activeHolidayTheme=holidayTheme();
+setInterval(()=>{const nextHolidayTheme=holidayTheme();if(nextHolidayTheme!==activeHolidayTheme){activeHolidayTheme=nextHolidayTheme;applyExperienceTheme();if(weather)updateDayScene();}},15*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){activeHolidayTheme=holidayTheme();applyExperienceTheme();if(weather)updateDayScene();}});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 
 })();
